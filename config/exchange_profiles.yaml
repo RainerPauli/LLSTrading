@@ -1,0 +1,26 @@
+# THE ALLIANCE: Exchange Profiles
+# One Code, Two Characters.
+
+hyperliquid:
+  type: mechanical_enforcement
+  latency_target: 30ms
+  features:
+    vacuum_threshold: 0.20
+    exhaustion_filter: none
+  execution:
+    max_trade_duration_ms: 1500
+    stop_loss_sigma: 1.2
+    cooldown_ms: 1000
+
+binance_futures:
+  type: adversarial_noise
+  latency_target: 100ms
+  features:
+    # Binance Fake Liquidity Filter
+    vacuum_threshold: 0.35
+    exhaustion_filter: large_trades_only
+  execution:
+    # Longer hold times allowed due to noise
+    max_trade_duration_ms: 30000 
+    stop_loss_sigma: 1.8
+    cooldown_ms: 5000
