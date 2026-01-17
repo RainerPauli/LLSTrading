@@ -1,22 +1,27 @@
 [package]
 name = "crypto_microstructure_llst"
 version = "0.1.0"
-edition = "2024"
+edition = "2021"
 
 [dependencies]
 serde = { version = "1.0", features = ["derive"] }
 tokio = { version = "1.0", features = ["full"] }
 tokio-tungstenite = { version = "0.20", features = ["native-tls"] }
+tungstenite = "0.20"
 futures-util = "0.3"
 serde_json = "1.0"
 log = "0.4"
+anyhow = "1.0"
+ratatui = "0.26"
+crossterm = "0.27"
+chrono = "0.4"
+url = "2.5"
 env_logger = "0.10"
 dotenv = "0.15"
-anyhow = "1.0"
-async-trait = "0.1"
 reqwest = { version = "0.11", features = ["json"] }
 hmac = "0.12"
 sha2 = "0.10"
 hex = "0.4"
+
 
 

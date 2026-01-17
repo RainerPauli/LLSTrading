@@ -4,7 +4,8 @@ use tokio_tungstenite::connect_async;
 use tokio::sync::mpsc;
 use serde_json::Value;
 use log::{info, error};
-use crate::core::types::L2Snapshot;
+use crate::common::types::L2Snapshot;
+use tungstenite::Message;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 pub struct BinanceL2Stream {
@@ -33,7 +34,7 @@ impl BinanceL2Stream {
                         let (_, mut read) = ws_stream.split();
 
                         while let Some(msg) = read.next().await {
-                            if let Ok(tokio_tungstenite::tungstenite::protocol::Message::Text(text)) = msg {
+                            if let Ok(Message::Text(text)) = msg {
                                 if let Ok(json) = serde_json::from_str::<Value>(&text) {
                                     // Parse Binance Depth Update
                                     let bids = parse_levels(&json["b"]);

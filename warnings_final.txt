@@ -1,0 +1,213 @@
+﻿cargo : warning: 
+unused import: 
+`serde::Deserialize`
+In Zeile:1 Zeichen:1
++ cargo check 2>&1 | 
+Out-File -Encoding 
+UTF8 
+warnings_final.txt
++ ~~~~~~~~~~~~~~~~
+    + CategoryInfo    
+          : NotSpeci  
+  fied: (warning: u   
+ nused...e::Deseri    
+alize`:String) []    
+, RemoteException
+    + FullyQualifiedE 
+   rrorId : NativeCo  
+  mmandError
+ 
+ --> src\exchange\bina
+nce\binance_futures_co
+nnector.rs:2:5
+  |
+2 | use 
+serde::Deserialize;
+  |     
+^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unus
+ed_imports)]` on by 
+default
+
+warning: unused 
+imports: `info` and 
+`warn`
+  --> 
+src\main.rs:12:11
+   |
+12 | ...::{info, 
+warn};
+   |       ^^^^  ^^^^
+
+warning: unused 
+variable: `q_step`
+  --> src\main.rs:48:9
+   |
+48 | ...et q_step = 
+...
+   |       ^^^^^^ 
+help: if this is 
+intentional, prefix 
+it with an 
+underscore: `_q_step`
+   |
+   = note: `#[warn(unu
+sed_variables)]` on 
+by default
+
+warning: fields 
+`is_giant` and 
+`is_active` are never 
+read
+  --> src\core\univers
+e.rs:9:9
+   |
+7  | ...truct 
+AssetConfig {
+   |          
+----------- fields in 
+this struct
+8  | ...ub tick_step: 
+f64,
+9  | ...ub is_giant: 
+bool,
+   |       ^^^^^^^^
+10 | ...ub is_active: 
+bool,
+   |       ^^^^^^^^^
+   |
+   = note: 
+`AssetConfig` has 
+derived impls for the 
+traits `Clone` and 
+`Debug`, but these 
+are intentionally 
+ignored during dead 
+code analysis
+   = note: 
+`#[warn(dead_code)]` 
+on by default
+
+warning: field `0` is 
+never read
+  --> src\exchange\hyp
+erliquid\ws.rs:12:14
+   |
+12 |     
+Snapshot(L2Snapshot),
+   |     -------- 
+^^^^^^^^^^
+   |     |
+   |     field in 
+this variant
+   |
+   = note: `HLEvent` 
+has a derived impl 
+for the trait 
+`Debug`, but this is 
+intentionally ignored 
+during dead code 
+analysis
+help: consider 
+changing the field to 
+be of unit type to 
+suppress this warning 
+while preserving the 
+field numbering, or 
+remove the field
+   |
+12 -     
+Snapshot(L2Snapshot),
+12 +     Snapshot(()),
+   |
+
+warning: variant 
+`Trade` is never 
+constructed
+  --> src\exchange\hyp
+erliquid\ws.rs:13:5
+   |
+11 | pub enum HLEvent 
+{
+   |          ------- 
+variant in this enum
+12 |     
+Snapshot(L2Snap...
+13 |     Trade(Trade),
+   |     ^^^^^
+   |
+   = note: `HLEvent` 
+has a derived impl 
+for the trait 
+`Debug`, but this is 
+intentionally ignored 
+during dead code 
+analysis
+
+warning: fields 
+`name`, `whale_trade_t
+hreshold_usd`, and 
+`stop_loss_sigma` are 
+never read
+  --> src\strategy\pro
+file.rs:5:9
+   |
+4  | ...truct 
+ExchangeProfile {
+   |          
+--------------- 
+fields in this struct
+5  | ...ub name: 
+String,
+   |       ^^^^
+...
+10 | ...ub whale_trade
+_threshold_usd: f...
+   |       ^^^^^^^^^^^
+^^^^^^^^^^^^^^
+...
+14 | ...ub 
+stop_loss_sigma: f64,
+   |       
+^^^^^^^^^^^^^^^
+   |
+   = note: 
+`ExchangeProfile` has 
+derived impls for the 
+traits `Clone` and 
+`Debug`, but these 
+are intentionally 
+ignored during dead 
+code analysis
+
+warning: associated 
+function 
+`hyperliquid` is 
+never used
+  --> src\strategy\pro
+file.rs:18:12
+   |
+17 | impl 
+ExchangeProfile {
+   | 
+-------------------- 
+associated function 
+in this implementation
+18 |     pub fn 
+hyperliquid() ...
+   |            
+^^^^^^^^^^^
+
+warning: `crypto_micro
+structure_llst` (bin "
+crypto_microstructure_
+llst") generated 8 
+warnings (run `cargo 
+fix --bin "crypto_micr
+ostructure_llst"` to 
+apply 2 suggestions)
+    Finished `dev` 
+profile [unoptimized 
++ debuginfo] 
+target(s) in 0.31s

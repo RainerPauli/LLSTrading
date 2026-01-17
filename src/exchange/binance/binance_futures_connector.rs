@@ -1,5 +1,5 @@
 // File: src/exchange/binance/binance_futures_connector.rs
-use serde::Deserialize;
+
 use std::error::Error;
 use log::{info, error};
 use reqwest::Client;
