@@ -7,7 +7,7 @@ pub enum TradeStatus {
         symbol: String,
         side: String, // "BUY" or "SELL"
         entry_price: f64,
-        size: f64,
+        size: String, // Store as String to preserve exact precision
         entry_time: u64,
     },
     Cooldown {

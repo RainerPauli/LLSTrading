@@ -1,0 +1,27 @@
+    pub fn update_all_positions(&self, app_state: Arc<std::sync::Mutex<crate::common::app_state::AppState>>) {
+        let app = app_state.lock().unwrap();
+        
+        for (symbol, exec_state) in &self.states {
+            if let crate::execution::state::TradeStatus::InPosition { side, entry_price, .. } = &exec_state.status {
+                let symbol_clean = symbol.strip_suffix("USDT").unwrap_or(symbol);
+                
+                // Get current price from app_state markets
+                if let Some(market) = app.markets.get(symbol_clean) {
+                    let current_price = market.price;
+                    
+                    // Calculate PnL
+                    let pnl_pct = if side == "BUY" {
+                        (current_price - entry_price) / entry_price
+                    } else {
+                        (entry_price - current_price) / entry_price
+                    };
+                    
+                    // Need to release lock before updating
+                    drop(app);
+                    let mut app = app_state.lock().unwrap();
+                    app.update_position(symbol_clean, true, pnl_pct);
+                    return; // Exit early to avoid borrowing issues
+                }
+            }
+        }
+    }

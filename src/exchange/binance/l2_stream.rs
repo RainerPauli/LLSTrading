@@ -41,7 +41,7 @@ impl BinanceL2Stream {
                                     let asks = parse_levels(&json["a"]);
                                     let ts = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_millis() as u64;
 
-                                    let snapshot = L2Snapshot { bids, asks, timestamp: ts };
+                                    let snapshot = L2Snapshot { symbol: symbol.clone(), bids, asks, timestamp: ts };
                                     let _ = tx.send(snapshot);
                                 }
                             }

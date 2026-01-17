@@ -1,95 +1,17 @@
 {
-  "FETUSDT": {
+  "CAKEUSDT": {
     "exchange_tick_size": 0.0001,
-    "startup_steps": 40,
-    "tick_step": null,
-    "adaptive_factor": 0.4,
-    "is_liquidity_safe": true,
-    "max_life_sec": 300
-  },
-  "RIVERUSDT": {
-    "exchange_tick_size": 0.001,
     "startup_steps": 80,
-    "tick_step": null,
-    "adaptive_factor": 0.5899999999999999,
-    "is_liquidity_safe": true,
-    "max_life_sec": 300
-  },
-  "PIPPINUSDT": {
-    "exchange_tick_size": 0.0001,
-    "startup_steps": 30,
+    "quantity_precision": 0,
     "tick_step": null,
     "adaptive_factor": 0.4,
-    "is_liquidity_safe": true,
-    "max_life_sec": 300
-  },
-  "POWERUSDT": {
-    "exchange_tick_size": 0.0001,
-    "startup_steps": 25,
-    "tick_step": null,
-    "adaptive_factor": 0.42000000000000004,
     "is_liquidity_safe": true,
     "max_life_sec": 300
   },
   "AAVEUSDT": {
     "exchange_tick_size": 0.01,
     "startup_steps": 60,
-    "tick_step": null,
-    "adaptive_factor": 0.4,
-    "is_liquidity_safe": true,
-    "max_life_sec": 300
-  },
-  "JASMYUSDT": {
-    "exchange_tick_size": 1e-6,
-    "startup_steps": 40,
-    "tick_step": null,
-    "adaptive_factor": 0.4,
-    "is_liquidity_safe": true,
-    "max_life_sec": 300
-  },
-  "SOPHUSDT": {
-    "exchange_tick_size": 0.00001,
-    "startup_steps": 25,
-    "tick_step": null,
-    "adaptive_factor": 0.4,
-    "is_liquidity_safe": true,
-    "max_life_sec": 300
-  },
-  "MERLUSDT": {
-    "exchange_tick_size": 0.0001,
-    "startup_steps": 25,
-    "tick_step": null,
-    "adaptive_factor": 0.4,
-    "is_liquidity_safe": true,
-    "max_life_sec": 300
-  },
-  "IPUSDT": {
-    "exchange_tick_size": 0.0001,
-    "startup_steps": 80,
-    "tick_step": null,
-    "adaptive_factor": 0.4,
-    "is_liquidity_safe": true,
-    "max_life_sec": 300
-  },
-  "A2ZUSDT": {
-    "exchange_tick_size": 0.00001,
-    "startup_steps": 30,
-    "tick_step": null,
-    "adaptive_factor": 0.4,
-    "is_liquidity_safe": true,
-    "max_life_sec": 300
-  },
-  "4USDT": {
-    "exchange_tick_size": 0.00001,
-    "startup_steps": 20,
-    "tick_step": null,
-    "adaptive_factor": 0.4,
-    "is_liquidity_safe": true,
-    "max_life_sec": 300
-  },
-  "HUMAUSDT": {
-    "exchange_tick_size": 0.00001,
-    "startup_steps": 30,
+    "quantity_precision": 1,
     "tick_step": null,
     "adaptive_factor": 0.4,
     "is_liquidity_safe": true,
@@ -98,30 +20,25 @@
   "VETUSDT": {
     "exchange_tick_size": 0.00001,
     "startup_steps": 40,
+    "quantity_precision": 0,
     "tick_step": null,
     "adaptive_factor": 0.4,
     "is_liquidity_safe": true,
     "max_life_sec": 300
   },
-  "MYXUSDT": {
-    "exchange_tick_size": 0.001,
+  "MERLUSDT": {
+    "exchange_tick_size": 0.0001,
     "startup_steps": 25,
-    "tick_step": null,
-    "adaptive_factor": 0.4000000000000002,
-    "is_liquidity_safe": true,
-    "max_life_sec": 300
-  },
-  "AUSDT": {
-    "exchange_tick_size": 0.0001,
-    "startup_steps": 60,
+    "quantity_precision": 0,
     "tick_step": null,
     "adaptive_factor": 0.4,
     "is_liquidity_safe": true,
     "max_life_sec": 300
   },
-  "CAKEUSDT": {
-    "exchange_tick_size": 0.0001,
-    "startup_steps": 80,
+  "A2ZUSDT": {
+    "exchange_tick_size": 0.00001,
+    "startup_steps": 30,
+    "quantity_precision": 0,
     "tick_step": null,
     "adaptive_factor": 0.4,
     "is_liquidity_safe": true,
@@ -130,22 +47,43 @@
   "PENGUUSDT": {
     "exchange_tick_size": 1e-6,
     "startup_steps": 50,
+    "quantity_precision": 0,
     "tick_step": null,
     "adaptive_factor": 0.4,
     "is_liquidity_safe": true,
     "max_life_sec": 300
   },
-  "VIRTUALUSDT": {
+  "POWERUSDT": {
     "exchange_tick_size": 0.0001,
-    "startup_steps": 40,
+    "startup_steps": 25,
+    "quantity_precision": 0,
     "tick_step": null,
-    "adaptive_factor": 0.44000000000000006,
+    "adaptive_factor": 0.42,
     "is_liquidity_safe": true,
     "max_life_sec": 300
   },
-  "LINKUSDT": {
-    "exchange_tick_size": 0.001,
-    "startup_steps": 50,
+  "HUMAUSDT": {
+    "exchange_tick_size": 0.00001,
+    "startup_steps": 30,
+    "quantity_precision": 0,
+    "tick_step": null,
+    "adaptive_factor": 0.4,
+    "is_liquidity_safe": true,
+    "max_life_sec": 300
+  },
+  "AUSDT": {
+    "exchange_tick_size": 0.0001,
+    "startup_steps": 60,
+    "quantity_precision": 0,
+    "tick_step": null,
+    "adaptive_factor": 0.4,
+    "is_liquidity_safe": true,
+    "max_life_sec": 300
+  },
+  "FETUSDT": {
+    "exchange_tick_size": 0.0001,
+    "startup_steps": 40,
+    "quantity_precision": 0,
     "tick_step": null,
     "adaptive_factor": 0.4,
     "is_liquidity_safe": true,
@@ -154,6 +92,88 @@
   "CVXUSDT": {
     "exchange_tick_size": 0.001,
     "startup_steps": 80,
+    "quantity_precision": 1,
+    "tick_step": null,
+    "adaptive_factor": 0.44000000000000006,
+    "is_liquidity_safe": true,
+    "max_life_sec": 300
+  },
+  "MYXUSDT": {
+    "exchange_tick_size": 0.001,
+    "startup_steps": 25,
+    "quantity_precision": 0,
+    "tick_step": null,
+    "adaptive_factor": 0.4000000000000002,
+    "is_liquidity_safe": true,
+    "max_life_sec": 300
+  },
+  "LINKUSDT": {
+    "exchange_tick_size": 0.001,
+    "startup_steps": 50,
+    "quantity_precision": 2,
+    "tick_step": null,
+    "adaptive_factor": 0.4,
+    "is_liquidity_safe": true,
+    "max_life_sec": 300
+  },
+  "SOPHUSDT": {
+    "exchange_tick_size": 0.00001,
+    "startup_steps": 25,
+    "quantity_precision": 0,
+    "tick_step": null,
+    "adaptive_factor": 0.4,
+    "is_liquidity_safe": true,
+    "max_life_sec": 300
+  },
+  "PIPPINUSDT": {
+    "exchange_tick_size": 0.0001,
+    "startup_steps": 30,
+    "quantity_precision": 0,
+    "tick_step": null,
+    "adaptive_factor": 0.4,
+    "is_liquidity_safe": true,
+    "max_life_sec": 300
+  },
+  "4USDT": {
+    "exchange_tick_size": 0.00001,
+    "startup_steps": 20,
+    "quantity_precision": 0,
+    "tick_step": null,
+    "adaptive_factor": 0.4,
+    "is_liquidity_safe": true,
+    "max_life_sec": 300
+  },
+  "RIVERUSDT": {
+    "exchange_tick_size": 0.001,
+    "startup_steps": 80,
+    "quantity_precision": 1,
+    "tick_step": null,
+    "adaptive_factor": 0.5899999999999999,
+    "is_liquidity_safe": true,
+    "max_life_sec": 300
+  },
+  "JASMYUSDT": {
+    "exchange_tick_size": 1e-6,
+    "startup_steps": 40,
+    "quantity_precision": 0,
+    "tick_step": null,
+    "adaptive_factor": 0.4,
+    "is_liquidity_safe": true,
+    "max_life_sec": 300
+  },
+  "IPUSDT": {
+    "exchange_tick_size": 0.0001,
+    "startup_steps": 80,
+    "quantity_precision": 1,
+    "tick_step": null,
+    "adaptive_factor": 0.4,
+    "is_liquidity_safe": true,
+    "max_life_sec": 300
+  },
+  "VIRTUALUSDT": {
+    "exchange_tick_size": 0.0001,
+    "startup_steps": 40,
+    "quantity_precision": 1,
     "tick_step": null,
     "adaptive_factor": 0.44000000000000006,
     "is_liquidity_safe": true,
@@ -162,6 +182,7 @@
   "LYNUSDT": {
     "exchange_tick_size": 0.00001,
     "startup_steps": 30,
+    "quantity_precision": 0,
     "tick_step": null,
     "adaptive_factor": 0.44000000000000006,
     "is_liquidity_safe": true,

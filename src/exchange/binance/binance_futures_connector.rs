@@ -56,7 +56,7 @@ impl BinanceFuturesConnector {
         let signature = self.sign(&query);
         let url = format!("{}/fapi/v1/order?{}&signature={}", self.base_url, query, signature);
         
-        info!("📤 SENDING ORDER: {} {} Qty: {}", side, symbol, qty);
+        // info!("📤 SENDING ORDER: {} {} Qty: {}", side, symbol, qty);
         
         let res = self.client.post(&url)
             .header("X-MBX-APIKEY", &self.api_key)
@@ -67,14 +67,37 @@ impl BinanceFuturesConnector {
         let txt = res.text().await?;
 
         if status.is_success() {
-            info!("✅ BINANCE RESPONSE: {}", txt);
+            // info!("✅ BINANCE RESPONSE: {}", txt); // Too verbose
             let json: serde_json::Value = serde_json::from_str(&txt)?;
             if let Some(id) = json["orderId"].as_u64() {
+                // info!("✅ ORDER ACCEPTED: ID {}", id);
                 return Ok(id.to_string());
             }
         } else {
             error!("❌ BINANCE API ERROR ({}): {}", status, txt);
         }
         Err(format!("Binance Error: {}", txt).into())
+    }
+
+    pub async fn fetch_account_info(&self) -> Result<crate::common::types::BinanceAccountInfo, Box<dyn Error + Send + Sync>> {
+        let timestamp = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_millis();
+        let query = format!("timestamp={}", timestamp);
+        let signature = self.sign(&query);
+        let url = format!("{}/fapi/v2/account?{}&signature={}", self.base_url, query, signature);
+
+        let res = self.client.get(&url)
+            .header("X-MBX-APIKEY", &self.api_key)
+            .send()
+            .await?;
+
+        let txt = res.text().await?;
+        // info!("Account Info: {}", txt); // Debug
+        match serde_json::from_str::<crate::common::types::BinanceAccountInfo>(&txt) {
+            Ok(info) => Ok(info),
+            Err(e) => {
+                error!("❌ JSON Parse Error: {} | Raw: {}", e, txt);
+                Err(Box::new(e))
+            }
+        }
     }
 }

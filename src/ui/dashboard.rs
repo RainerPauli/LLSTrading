@@ -117,6 +117,12 @@ impl TuiEngine {
             Span::raw(" | "),
             Span::styled("DD: ", Style::default().fg(Color::Red)),
             Span::raw(format!("${:.2} ", state.stats.max_drawdown)),
+            Span::raw(" | "),
+            Span::styled("BAL: ", Style::default().fg(Color::Green)),
+            Span::raw(format!("${:.0} ", state.stats.wallet_balance)),
+            Span::raw(" | "),
+            Span::styled("AVAIL: ", Style::default().fg(Color::Yellow)),
+            Span::raw(format!("${:.0} ", state.stats.available_balance)),
         ]);
 
         let header = Paragraph::new(stats_text)
@@ -146,16 +152,27 @@ impl TuiEngine {
                     Cell::from(format!("{:.4}", m.price)),
                     Cell::from(format!("{:.4}", m.spread)),
                     Cell::from(format!("{:.2}", m.imbalance)).style(Style::default().fg(imb_color)),
+                    Cell::from(format!("{:.4}", m.volatility)), // New
+                    Cell::from(format!("{:.2}", m.velocity)),   // New
+                    Cell::from(m.signal.clone()).style(Style::default().fg(Color::Yellow)), // New
+                    Cell::from(format!("{:.2}", m.confidence)), // New
                     Cell::from(status_txt).style(Style::default().fg(pnl_color)),
                 ]).style(row_style));
             }
         }
 
         let table = Table::new(rows, [
-            Constraint::Length(12), Constraint::Length(10), Constraint::Length(10),
-            Constraint::Length(10), Constraint::Length(10),
+            Constraint::Length(12), // Asset
+            Constraint::Length(10), // Price
+            Constraint::Length(10), // Spread
+            Constraint::Length(8),  // Imbal
+            Constraint::Length(10), // Vol
+            Constraint::Length(10), // Vel
+            Constraint::Length(12), // Signal
+            Constraint::Length(6),  // Conf
+            Constraint::Length(10), // PnL
         ])
-        .header(Row::new(vec!["ASSET", "PRICE", "SPREAD", "IMBAL", "PNL %"]).style(Style::default().fg(Color::Yellow)))
+        .header(Row::new(vec!["ASSET", "PRICE", "SPREAD", "IMBAL", "VOL", "VEL", "SIGNAL", "CONF", "PNL %"]).style(Style::default().fg(Color::Yellow)))
         .block(Block::default().borders(Borders::ALL).title(format!(" Active Markets ({}) - Use ↑/↓ ", state.markets.len())))
         .highlight_style(Style::default().add_modifier(Modifier::REVERSED)); // Highlight selected row
         

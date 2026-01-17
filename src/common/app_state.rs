@@ -6,6 +6,11 @@ pub struct MarketStatus {
     pub price: f64,
     pub spread: f64,
     pub imbalance: f64,
+    pub volatility: f64,
+    pub atr: f64,
+    pub velocity: f64,
+    pub signal: String,
+    pub confidence: f64,
     pub position_active: bool,
     pub pnl_pct: f64,
 }
@@ -14,6 +19,7 @@ impl MarketStatus {
     pub fn new() -> Self {
         Self {
             price: 0.0, spread: 0.0, imbalance: 0.5,
+            volatility: 0.0, atr: 0.0, velocity: 0.0, signal: "-".to_string(), confidence: 0.0,
             position_active: false, pnl_pct: 0.0,
         }
     }
@@ -25,6 +31,8 @@ pub struct GlobalStats {
     pub trades_count: usize,
     pub wins: usize,
     pub max_drawdown: f64,
+    pub wallet_balance: f64,
+    pub available_balance: f64,
     #[allow(dead_code)]
     pub peak_pnl: f64,
 }
@@ -48,11 +56,16 @@ impl AppState {
         self.markets.insert(symbol.to_string(), MarketStatus::new());
     }
 
-    pub fn update_market(&mut self, symbol: &str, price: f64, spread: f64, imb: f64) {
+    pub fn update_market(&mut self, symbol: &str, price: f64, spread: f64, imb: f64, vol: f64, atr: f64, vel: f64, sig: Option<String>, conf: f64) {
         if let Some(m) = self.markets.get_mut(symbol) {
             m.price = price;
             m.spread = spread;
             m.imbalance = imb;
+            m.volatility = vol;
+            m.atr = atr;
+            m.velocity = vel;
+            m.signal = sig.unwrap_or("-".to_string());
+            m.confidence = conf;
         }
     }
 
@@ -82,6 +95,7 @@ impl AppState {
         }
     }
 
+    #[allow(dead_code)]
     pub fn log(&mut self, msg: String) {
         let now = chrono::Local::now().format("%H:%M:%S").to_string();
         if self.logs.len() >= 50 { self.logs.pop_front(); }

@@ -2,6 +2,7 @@
 name = "crypto_microstructure_llst"
 version = "0.1.0"
 edition = "2021"
+default-run = "crypto_microstructure_llst"
 
 [dependencies]
 serde = { version = "1.0", features = ["derive"] }

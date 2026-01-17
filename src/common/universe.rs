@@ -9,6 +9,7 @@ use serde::Deserialize;
 pub struct AssetConfig {
     pub exchange_tick_size: f64,
     pub startup_steps: u32,
+    pub quantity_precision: Option<u32>, // Added for Binance precision
     pub tick_step: Option<f64>, // Nullable in JSON
     pub adaptive_factor: f64,
     pub is_liquidity_safe: bool,
